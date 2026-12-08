@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHOENIX — AI R&amp;D Unit</title>
+<meta name="claude:search" content="A scroll-driven 3D launch presentation for PHOENIX, an AI research and development unit of two engineers working with dozens of AI agents. Glowing gold particles morph from a spark cloud through a vortex, sphere and crystal into phoenix wings across six screens: hero, paradigm shift, a live client-request terminal demo, the core team, a four-step pipeline and a keynote-style closing summary. Apple keynote styling with glass cards, dot navigation and arrow-key paging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: keynote hush — one idea per screen, huge type, lots of black.
+   IDEA: a product-launch reveal; the phoenix is assembled live as you scroll.
+   PICTURE: fullscreen particle phoenix, chaos → vortex → core → crystal → wings → ascension.
+   COLOUR and TYPE: #050505 void, white → molten gold #FF9500 → amber #FF3B30; SF Pro / Inter.
+   LAYOUT: six stages, glass cards alternating sides, dot rail right, HUD bottom-left. */
+:root{color-scheme:dark;--bg:#050505;--ink:#f5f5f7;--mute:rgba(245,245,247,.6);--dim:rgba(245,245,247,.42);
+  --gold:#FF9500;--amber:#FF3B30;--line:rgba(255,255,255,.09);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.16,.84,.24,1)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.vig{position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.75) 100%),
+  linear-gradient(to bottom,rgba(5,5,5,.55),transparent 18%,transparent 82%,rgba(5,5,5,.6))}
+header{position:fixed;top:0;left:0;z-index:5;padding:22px max(4vw,20px);pointer-events:none}
+.mark{font-weight:700;letter-spacing:.32em;color:var(--ink);font-size:14px}
+.mark i{font-style:normal;color:var(--gold)}
+main{position:relative;z-index:2}
+
+/* ---- stages ---- */
+.sec{min-height:100vh;display:flex;align-items:center;padding:96px max(7vw,22px) 84px;position:relative}
+.wrap{width:100%;max-width:1240px;margin:0 auto}
+.col{max-width:620px}
+.r .col{margin-left:auto}
+.c{text-align:center}.c .col{margin:0 auto;max-width:980px}
+
+/* ---- type ---- */
+h1,h2{margin:0;font-weight:700;letter-spacing:-.035em;line-height:1.04;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 0%,#fff 34%,#FFD49A 62%,var(--gold) 84%,var(--amber) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+h1{font-size:clamp(72px,14vw,200px);font-weight:800;letter-spacing:-.055em;line-height:.95}
+h2{font-size:clamp(36px,4.4vw,64px)}
+.sub{margin:20px 0 0;color:var(--mute);font-size:clamp(17px,1.5vw,21px);line-height:1.5;text-wrap:pretty}
+.c .sub{max-width:720px;margin-inline:auto}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;color:#FFD49A;
+  padding:7px 14px;border-radius:999px;border:1px solid rgba(255,149,0,.4);background:rgba(255,149,0,.07);
+  box-shadow:0 0 22px rgba(255,149,0,.18),inset 0 0 12px rgba(255,149,0,.08);margin-bottom:22px}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+
+/* ---- glass ---- */
+.glass{position:relative;border-radius:24px;background:linear-gradient(160deg,rgba(30,24,18,.5),rgba(12,12,12,.36));
+  -webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 90px rgba(0,0,0,.5)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,149,0,.55),rgba(255,255,255,.07) 30%,rgba(255,255,255,.03) 70%,rgba(255,59,48,.45));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.glass.cool::before{background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 50%,rgba(255,255,255,.08))}
+
+/* ---- cinematic entrance: fade-up + blur-in, staggered by --i ---- */
+.rv{opacity:0;transform:translateY(38px);filter:blur(14px);
+  transition:opacity 1s var(--ease),transform 1.2s var(--ease),filter 1.1s var(--ease);transition-delay:calc(var(--i,0) * 110ms + 80ms)}
+.sec.in .rv{opacity:1;transform:none;filter:blur(0)}
+
+/* ---- 1 hero ---- */
+.hero .sub{font-size:clamp(18px,1.9vw,24px);color:rgba(245,245,247,.72)}
+.hint{position:absolute;bottom:30px;left:50%;translate:-50% 0;font-size:13px;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:10px}
+.hint b{width:1px;height:34px;background:linear-gradient(var(--gold),transparent);animation:drip 2.2s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---- 2 paradigm ---- */
+.cmp{display:grid;gap:16px;margin-top:36px}
+.cmp .glass{padding:24px 26px}
+.cmp h3{margin:0 0 14px;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cmp h3 span{font-size:13px;font-weight:500;white-space:nowrap}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.flow span{padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--line);white-space:nowrap}
+.flow i{font-style:normal;color:var(--dim);font-size:13px}
+.legacy h3{color:var(--dim)}.legacy h3 span{color:var(--dim)}
+.legacy .flow span{color:rgba(245,245,247,.55)}
+.legacy .flow{opacity:.85}
+.pw h3{color:var(--ink)}.pw h3 span{color:var(--gold)}
+.pw .flow span{border-color:rgba(255,149,0,.35);background:rgba(255,149,0,.08);color:#fff}
+.pw .flow span:last-child{background:linear-gradient(135deg,var(--gold),var(--amber));border-color:transparent;color:#140800;font-weight:600;box-shadow:0 0 24px rgba(255,149,0,.45)}
+.pw .flow i{color:var(--gold)}
+.pw{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 40px rgba(255,149,0,.12),0 30px 90px rgba(0,0,0,.5)}
+
+/* ---- 3 case + terminal ---- */
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;margin-top:28px;
+  border-radius:999px;font-size:15px;font-weight:600;color:#140800;background:linear-gradient(135deg,#FFB340,var(--gold) 45%,var(--amber));
+  box-shadow:0 0 0 1px rgba(255,255,255,.12) inset,0 10px 30px rgba(255,120,0,.35);transition:transform .25s var(--ease),box-shadow .25s,opacity .25s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 14px 40px rgba(255,120,0,.5)}
+.btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn svg{width:14px;height:14px}
+.term{margin-top:18px;overflow:hidden;font-family:var(--mono);font-size:13.5px;border-radius:18px}
+.tbar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--dim);font-size:12.5px}
+.tbar i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.14)}
+.tbar span{margin-left:8px;flex:1}
+.tbar b{font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.tbar b.live{color:var(--gold)}
+.tbody{position:relative;padding:16px 18px 18px;min-height:150px}
+.tl{margin:0 0 10px;line-height:1.55;opacity:0;transform:translateY(8px);filter:blur(6px);transition:opacity .45s var(--ease),transform .5s var(--ease),filter .45s}
+.tl.on{opacity:1;transform:none;filter:none}
+.tl time{color:var(--dim)}
+.tl em{font-style:normal;color:#FFD49A}
+.tl .q{color:#fff}
+.tl .q::after{content:"";display:inline-block;width:7px;height:1.05em;vertical-align:-2px;margin-left:2px;background:var(--gold);animation:blink 1s steps(1) infinite}
+.tl.done .q::after{display:none}
+@keyframes blink{50%{opacity:0}}
+.pb{display:block;height:3px;margin-top:8px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
+.pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--amber));box-shadow:0 0 12px var(--gold)}
+.tl strong{color:#140800;background:linear-gradient(135deg,var(--gold),var(--amber));padding:1px 7px;border-radius:6px;font-weight:700;box-shadow:0 0 18px rgba(255,149,0,.55)}
+.idle{position:absolute;left:18px;top:16px;margin:0;color:var(--dim);transition:opacity .3s}
+.term.run .idle{opacity:0}
+
+/* ---- 4 team ---- */
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:36px}
+.tilt{padding:28px 26px 26px;transform-style:preserve-3d;transition:transform .5s var(--ease);--mx:50%;--my:50%;will-change:transform}
+.tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(260px circle at var(--mx) var(--my),#FFC266,var(--gold) 30%,transparent 65%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.tilt .spot{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:radial-gradient(320px circle at var(--mx) var(--my),rgba(255,149,0,.13),transparent 60%)}
+.tilt:hover::after,.tilt:hover .spot{opacity:1}
+.tilt>*{transform:translateZ(24px)}
+.tilt h3{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.role{margin:6px 0 20px;color:var(--gold);font-weight:600;font-size:15px}
+.kv{margin:0;padding-top:14px;border-top:1px solid var(--line)}
+.kv+.kv{margin-top:12px}
+.kv dt{font-size:13px;color:var(--dim);margin-bottom:3px}
+.kv dd{margin:0;font-size:15px;line-height:1.5;color:rgba(245,245,247,.88)}
+
+/* ---- 5 pipeline ---- */
+.pipe-sec{align-items:stretch}
+.pipe-sec .wrap{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;counter-reset:s}
+.step{padding:24px 22px 24px}
+.num{font-size:44px;font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:18px;
+  background:linear-gradient(180deg,#fff,var(--gold) 60%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 14px rgba(255,149,0,.55))}
+.step h3{margin:0 0 8px;font-size:18px;font-weight:700;letter-spacing:-.01em}
+.step p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+.step .bar{position:absolute;left:22px;right:22px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.7}
+
+/* ---- 6 finale ---- */
+.fin .col{position:relative}
+.fin .col::before{content:"";position:absolute;inset:-12% -14%;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(5,5,5,.72),rgba(5,5,5,.35) 60%,transparent)}
+.fin h2{font-size:clamp(40px,6.2vw,96px);letter-spacing:-.045em;line-height:1.02}
+.fin h2 span{display:block}
+.fin .sub{margin-top:28px}
+.pills{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:48px}
+.pill{border-radius:999px;padding:16px 28px;display:flex;align-items:baseline;gap:10px;white-space:nowrap}
+.pill b{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;
+  background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.pill span{font-size:15px;font-weight:600;color:rgba(245,245,247,.82)}
+
+/* ---- nav + hud ---- */
+nav.dots{position:fixed;right:max(2vw,10px);top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:4px}
+.dots button{all:unset;cursor:pointer;width:44px;height:30px;display:flex;align-items:center;justify-content:flex-end;position:relative}
+.dots button::after{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .45s var(--ease)}
+.dots button.on::after{height:26px;border-radius:5px;background:linear-gradient(var(--gold),var(--amber));box-shadow:0 0 14px rgba(255,149,0,.7)}
+.dots button span{position:absolute;right:26px;white-space:nowrap;font-size:13px;color:var(--ink);opacity:0;transform:translateX(6px);transition:.3s;pointer-events:none}
+.dots button:hover span,.dots button:focus-visible span{opacity:.85;transform:none}
+.dots button:focus-visible::after{outline:2px solid var(--gold);outline-offset:4px}
+.hud{position:fixed;left:max(4vw,20px);bottom:22px;z-index:5;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;pointer-events:none}
+.hud b{color:var(--ink);font-weight:600}
+.hbar{width:140px;height:2px;background:rgba(255,255,255,.1);margin-top:9px;border-radius:2px;overflow:hidden}
+.hbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--amber))}
+.err{position:fixed;inset:64px 20px auto;text-align:center;z-index:9;color:var(--gold);font-size:14px;display:none}
+
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .sec{padding:88px 22px 72px}.r .col{margin:0}.col{max-width:none}
+  .team{grid-template-columns:minmax(0,1fr)}
+  .hud{display:none}nav.dots{right:2px}
+  .tilt>*{transform:none}
+}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.pills{gap:8px;flex-wrap:nowrap}.pills>.rv{flex:1}.pill{flex-direction:column;align-items:center;gap:2px;padding:14px 8px;border-radius:22px}.pill span{font-size:13px}.flow span{white-space:normal}}
+@media(prefers-reduced-motion:reduce){.rv{filter:none;transform:none;transition:opacity .4s}.hint b{animation:none}.tilt{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="vig"></div>
+<header><span class="mark">PH<i>O</i>ENIX</span></header>
+<nav class="dots" aria-label="Sections"></nav>
+
+<main>
+  <!-- 1 · Hero -->
+  <section class="sec c hero" data-name="Phoenix">
+    <div class="wrap"><div class="col">
+      <div class="rv"><span class="badge">AI R&amp;D UNIT</span></div>
+      <h1 class="rv">PHOENIX</h1>
+      <p class="sub rv">Redefining development velocity.<br>Two engineers. Dozens of AI agents. Real-time execution.</p>
+    </div></div>
+    <div class="hint rv"><span>Scroll to explore ↓</span><b></b></div>
+  </section>
+
+  <!-- 2 · Paradigm shift -->
+  <section class="sec" data-name="The Paradigm Shift">
+    <div class="wrap"><div class="col">
+      <h2 class="rv">Zero distance between idea and release.</h2>
+      <div class="cmp">
+        <div class="rv"><div class="glass cool legacy">
+          <h3>Legacy Cycle <span>2 weeks</span></h3>
+          <div class="flow"><span>Specs</span><i>→</i><span>Estimation</span><i>→</i><span>Sprints</span><i>→</i><span>Revisions in 2 weeks</span></div>
+        </div></div>
+        <div class="rv"><div class="glass pw">
+          <h3>The Phoenix Way <span>Same day</span></h3>
+          <div class="flow"><span>Request</span><i>→</i><span>AI Generation &amp; Assembly</span><i>→</i><span>Live output the same day</span></div>
+        </div></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 3 · Battle-tested case -->
+  <section class="sec r" data-name="Battle-Tested">
+    <div class="wrap"><div class="col">
+      <div class="rv"><span class="badge">BATTLE-TESTED</span></div>
+      <h2 class="rv">Near-realtime iterations.</h2>
+      <p class="sub rv">On our previous project, the client requested logic changes and brand-new features on the fly. By deeply integrating AI into our workflow, we implemented updates and shipped builds virtually in real time — right during live reviews.</p>
+      <div class="rv"><button class="btn" id="sim" type="button"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.8v10.4L12 7z" fill="currentColor"/></svg><span>Simulate Client Request</span></button></div>
+      <div class="rv"><div class="glass cool term" id="term" aria-live="polite">
+        <div class="tbar"><i></i><i></i><i></i><span>phoenix — live review</span><b id="clk">00:00</b></div>
+        <div class="tbody">
+          <p class="idle">Awaiting client request…</p>
+          <p class="tl" id="t1"><time>[00:00]</time> <em>Client Request:</em> <span class="q"></span></p>
+          <p class="tl" id="t2"><time>[00:05]</time> <em>Phoenix AI Stack:</em> Generating architecture &amp; code<span class="pb"><i id="pbar"></i></span></p>
+          <p class="tl" id="t3"><time>[00:15]</time> <em>Production Deploy:</em> <strong>Live.</strong> Zero missed deadlines.</p>
+        </div>
+      </div></div>
+    </div></div>
+  </section>
+
+  <!-- 4 · Core team -->
+  <section class="sec" data-name="The Core Team">
+    <div class="wrap"><div class="col" style="max-width:720px">
+      <h2 class="rv">Compact core. Full&#8209;department firepower.</h2>
+      <p class="sub rv">Fusing deep AI research, real-time 3D engineering, and generative workflows.</p>
+      <div class="team">
+        <div class="rv"><article class="glass tilt"><div class="spot"></div>
+          <h3>Polina Ravikovich</h3>
+          <p class="role">Computer Vision &amp; Data Science</p>
+          <dl class="kv"><dt>Credentials</dt><dd>WeSmart • MSc Machine Learning (Reichman University) • BSc Math &amp; CS (SPbU)</dd></dl>
+          <dl class="kv"><dt>Domain focus</dt><dd>Deep Learning • Hybrid AI Systems • Algorithms</dd></dl>
+        </article></div>
+        <div class="rv"><article class="glass tilt"><div class="spot"></div>
+          <h3>Phoenix Baskin</h3>
+          <p class="role">Software Engineer &amp; Project Lead</p>
+          <dl class="kv"><dt>Credentials</dt><dd>in3D Tech • Unity / Unreal Engine • C++ &amp; Embedded</dd></dl>
+          <dl class="kv"><dt>Domain focus</dt><dd>3D Simulations • AR/VR (Defense &amp; MedTech) • Rapid Architecture</dd></dl>
+        </article></div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- 5 · Pipeline -->
+  <section class="sec c pipe-sec" data-name="The Phoenix Pipeline">
+    <div class="wrap">
+      <h2 class="rv">The Phoenix Pipeline</h2>
+      <div class="steps" style="text-align:left">
+        <div class="rv"><div class="glass step"><span class="bar"></span><div class="num">01</div><h3>Hypothesis</h3><p>Define the problem and architect the solution.</p></div></div>
+        <div class="rv"><div class="glass step"><span class="bar"></span><div class="num">02</div><h3>AI-Powered MVP</h3><p>Build a working prototype instead of static slides.</p></div></div>
+        <div class="rv"><div class="glass step"><span class="bar"></span><div class="num">03</div><h3>Realtime Iterations</h3><p>Refine live based on direct feedback.</p></div></div>
+        <div class="rv"><div class="glass step"><span class="bar"></span><div class="num">04</div><h3>Scale &amp; Handoff</h3><p>Deliver a production-ready asset to the company.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · Executive takeaway -->
+  <section class="sec c fin" data-name="Executive Takeaway">
+    <div class="wrap"><div class="col">
+      <h2><span class="rv">Astronomical speed.</span><span class="rv">Uncompromised quality.</span><span class="rv">Lean footprint.</span></h2>
+      <p class="sub rv">Phoenix accelerates product delivery by orders of magnitude, matching or exceeding our highest quality bar — at a fraction of traditional department costs.</p>
+      <div class="pills">
+        <div class="rv"><div class="glass pill"><b>10x</b><span>Velocity</span></div></div>
+        <div class="rv"><div class="glass pill"><b>100%</b><span>Quality Bar</span></div></div>
+        <div class="rv"><div class="glass pill"><b>Lean</b><span>Budget</span></div></div>
+      </div>
+    </div></div>
+  </section>
+</main>
+
+<div class="hud"><b id="hName">Phoenix</b> · <span id="hIdx">1 / 6</span><div class="hbar"><i id="hBar"></i></div></div>
+<div class="err" id="err">The 3D engine could not load. The presentation still works.</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script>
+{
+const secs=[...document.querySelectorAll('.sec')];
+const S=secs.length, LAST=S-1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+/* ---------- Staggered cinematic entrances ---------- */
+secs.forEach(s=>s.querySelectorAll('.rv').forEach((el,i)=>el.style.setProperty('--i',i)));
+const io=new IntersectionObserver(es=>es.forEach(en=>en.target.classList.toggle('in',en.isIntersecting)),{rootMargin:'-22% 0px -22% 0px'});
+secs.forEach(s=>io.observe(s));
+
+/* ---------- Section geometry ---------- */
+let tops=[],maxY=1;
+const measure=()=>{tops=secs.map(s=>s.offsetTop);tops.push(document.documentElement.scrollHeight);maxY=Math.max(1,document.documentElement.scrollHeight-innerHeight)};
+// fractional stage index: holds a shape while a tall section scrolls, morphs as the next one enters
+const stageAt=y=>{
+  for(let i=0;i<LAST;i++){const start=Math.max(tops[i],tops[i+1]-innerHeight);
+    if(y<tops[i+1]) return i+Math.max(0,Math.min(1,(y-start)/(tops[i+1]-start||1)));}
+  return LAST;
+};
+const activeAt=y=>{let a=0;for(let i=0;i<S;i++)if(tops[i]<=y+innerHeight*.5)a=i;return a};
+
+/* ---------- Dot navigation + keyboard ---------- */
+const nav=document.querySelector('nav.dots');
+nav.innerHTML=secs.map(s=>`<button type="button" aria-label="Go to ${s.dataset.name}"><span>${s.dataset.name}</span></button>`).join('');
+const dots=[...nav.children];
+let active=-1,goal=0,tween=null;
+const setActive=i=>{
+  if(i===active)return;active=i;
+  dots.forEach((d,j)=>{d.classList.toggle('on',j===i);d.setAttribute('aria-current',j===i?'step':'false')});
+  $('hName').textContent=secs[i].dataset.name;$('hIdx').textContent=`${i+1} / ${S}`;
+};
+const hasGsap=!!(window.gsap&&window.ScrollTrigger&&window.ScrollToPlugin);
+const moving=()=>!!(tween&&tween.isActive());
+const goTo=i=>{
+  i=Math.max(0,Math.min(LAST,i));goal=i;const y=Math.min(tops[i],maxY);
+  if(hasGsap)tween=gsap.to(window,{scrollTo:{y,autoKill:true},duration:reduce?.01:1.2,ease:'power3.inOut',overwrite:true});
+  else scrollTo({top:y,behavior:reduce?'auto':'smooth'});
+};
+dots.forEach((d,i)=>d.addEventListener('click',()=>goTo(i)));
+addEventListener('keydown',e=>{
+  const k=e.key;
+  if(e.target.closest&&e.target.closest('button')&&(k===' '||k==='Enter'))return;
+  const from=moving()?goal:active;
+  if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)){e.preventDefault();goTo(from+1)}
+  else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){e.preventDefault();goTo(from-1)}
+  else if(k==='Home'){e.preventDefault();goTo(0)}
+  else if(k==='End'){e.preventDefault();goTo(LAST)}
+});
+
+/* ---------- Scroll → 3D keyframes ---------- */
+// per stage: morph target, camera, look target, group offset/tilt, filament opacity, spin weight, size, finale glow
+const K=[
+  {p:0,cx:0,  cy:0,   cz:17,  lx:0,ly:0,  gx:0,   rx:0,   line:.05,spin:1,size:1.7, glow:0},
+  {p:1,cx:3.5,cy:6.5, cz:12,  lx:0,ly:0,  gx:2.9, rx:.15, line:.35,spin:1,size:.95, glow:0},
+  {p:2,cx:0,  cy:.5,  cz:12.5,lx:0,ly:0,  gx:-4.1,rx:0,   line:.55,spin:1,size:.95, glow:0},
+  {p:3,cx:-1, cy:1.2, cz:13.5,lx:0,ly:.2, gx:4.6, rx:-.05,line:.85,spin:1,size:.9,  glow:0},
+  {p:4,cx:0,  cy:-.4, cz:15,  lx:0,ly:.9, gx:0,   rx:0,   line:.6, spin:0,size:.8,  glow:0},
+  {p:5,cx:0,  cy:-1,  cz:15.5,lx:0,ly:1.9,gx:0,   rx:.08, line:1.1,spin:0,size:1.15,glow:1}
+];
+const st={...K[0]};
+const fill=x=>{const i=Math.min(LAST-1,Math.floor(x));let f=Math.max(0,Math.min(1,x-i));f=f*f*(3-2*f);
+  for(const k in K[0])st[k]=K[i][k]+(K[i+1][k]-K[i][k])*f};
+const onScroll=()=>{const y=scrollY;fill(stageAt(y));setActive(activeAt(y));$('hBar').style.width=(y/maxY*100).toFixed(1)+'%'};
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{measure();onScroll()});
+measure();onScroll();
+
+if(hasGsap){
+  gsap.registerPlugin(ScrollTrigger,ScrollToPlugin);
+  ScrollTrigger.create({start:0,end:'max',snap:{directional:false,delay:.12,duration:{min:.35,max:.9},ease:'power2.inOut',
+    snapTo:v=>{
+      if(moving())return v;
+      const y=v*maxY;
+      for(let i=0;i<S;i++){const h=tops[i+1]-tops[i];if(h>innerHeight+8&&y>tops[i]&&y<tops[i+1]-innerHeight)return v} // free-scroll inside tall stages
+      const pts=[];for(let i=0;i<S;i++){pts.push(tops[i]);if(tops[i+1]-tops[i]>innerHeight+8)pts.push(tops[i+1]-innerHeight)}
+      let b=pts[0];for(const p of pts)if(Math.abs(p-y)<Math.abs(b-y))b=p;
+      return Math.min(1,b/maxY);
+    }}});
+  addEventListener('load',()=>{measure();ScrollTrigger.refresh();onScroll()});
+}
+
+/* ---------- 3D tilt cards with golden spotlight ---------- */
+document.querySelectorAll('.tilt').forEach(c=>{
+  c.addEventListener('pointermove',e=>{
+    const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+    c.style.setProperty('--mx',px*100+'%');c.style.setProperty('--my',py*100+'%');
+    if(!reduce&&e.pointerType==='mouse')c.style.transform=`perspective(900px) rotateX(${(.5-py)*9}deg) rotateY(${(px-.5)*11}deg)`;
+  });
+  c.addEventListener('pointerleave',()=>{c.style.transform=''});
+});
+
+/* ---------- Live terminal simulation (3 s) ---------- */
+let burst=0;
+{
+  const btn=$('sim'),term=$('term'),clk=$('clk'),L=[$('t1'),$('t2'),$('t3')],q=L[0].querySelector('.q'),pb=$('pbar');
+  const REQ='"Add a new module & update core logic"';
+  let timers=[],raf=0;
+  const reset=()=>{timers.forEach(clearTimeout);timers=[];cancelAnimationFrame(raf);
+    L.forEach(l=>l.classList.remove('on','done'));q.textContent='';pb.style.transition='none';pb.style.width='0';clk.textContent='00:00';clk.classList.remove('live')};
+  const at=(ms,fn)=>timers.push(setTimeout(fn,ms));
+  btn.addEventListener('click',()=>{
+    reset();btn.disabled=true;term.classList.add('run');
+    const t0=performance.now();
+    const tick=()=>{const s=Math.min(15,Math.floor((performance.now()-t0)/200));clk.textContent='00:'+String(s).padStart(2,'0');if(s<15)raf=requestAnimationFrame(tick)};
+    raf=requestAnimationFrame(tick);
+    L[0].classList.add('on');
+    [...REQ].forEach((ch,i)=>at(60+i*17,()=>{q.textContent+=ch}));
+    at(1000,()=>{L[0].classList.add('done');L[1].classList.add('on');
+      requestAnimationFrame(()=>{pb.style.transition='width 1.9s cubic-bezier(.5,.1,.3,1)';pb.style.width='100%'})});
+    at(3000,()=>{L[2].classList.add('on');clk.textContent='00:15';clk.classList.add('live');burst=1;
+      btn.disabled=false;btn.querySelector('span').textContent='Run Again'});
+  });
+}
+
+/* ---------- 3D engine ---------- */
+if(!window.THREE){$('err').style.display='block'}
+else{
+const T=THREE;
+const canvas=$('gl');
+const renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference:'high-performance'});
+const PR=Math.min(devicePixelRatio||1,2);
+renderer.setPixelRatio(PR);renderer.setClearColor(0x050505,1);
+const scene=new T.Scene();
+scene.fog=new T.FogExp2(0x050505,.02);
+const cam=new T.PerspectiveCamera(42,1,.1,200);
+const group=new T.Group();scene.add(group);
+
+const small=innerWidth<700;
+const N=small?9000:18000;
+const M=small?3500:7500;
+const H=(k,s)=>{const x=Math.sin(k*12.9898+s*78.233+s*s*.137)*43758.5453;return x-Math.floor(x)};
+const TAU=Math.PI*2;
+
+/* -- Shape generators: index k -> point; consecutive k stay close in structured shapes -- */
+function chaos(k,o){
+  const u=H(k,1),v=H(k,2),w=H(k,3);
+  const th=u*TAU,ph=Math.acos(2*v-1);
+  let r=1.2+11*Math.pow(w,.75);
+  if(H(k,4)<.35){const c=Math.floor(H(k,5)*7);r=.2+1.6*Math.pow(w,2);
+    o[0]=(H(c,9)-.5)*16+r*Math.sin(ph)*Math.cos(th);o[1]=(H(c,10)-.5)*10+r*Math.cos(ph);o[2]=(H(c,11)-.5)*10+r*Math.sin(ph)*Math.sin(th);return}
+  o[0]=r*Math.sin(ph)*Math.cos(th)*1.35;o[1]=r*Math.cos(ph)*.8;o[2]=r*Math.sin(ph)*Math.sin(th);
+}
+function vortex(k,o){
+  const t=k/N,arm=Math.floor(t*3),a=(t*3)%1;
+  const ang=a*3.6*Math.PI+arm*TAU/3,r=.35+a*6.6,j=.12+a*.55;
+  o[0]=Math.cos(ang)*r+(H(k,6)-.5)*j;o[2]=Math.sin(ang)*r+(H(k,7)-.5)*j;
+  o[1]=(H(k,8)-.5)*(.5*(1-a)+.12)+Math.sin(ang*2)*.15;
+}
+function core(k,o){
+  const t=k/N;
+  if(t<.18){const q=t/.18,th=Math.acos(1-2*q),ph=q*TAU*34,r=1.15;
+    o[0]=r*Math.sin(th)*Math.cos(ph);o[1]=r*Math.cos(th);o[2]=r*Math.sin(th)*Math.sin(ph);return}
+  const q=(t-.18)/.82,th=Math.acos(1-2*q),ph=q*TAU*86,r=3.3+(H(k,9)-.5)*.05;
+  o[0]=r*Math.sin(th)*Math.cos(ph);o[1]=r*Math.cos(th);o[2]=r*Math.sin(th)*Math.sin(ph);
+}
+const CV=(()=>{const v=[[0,4.3,0],[0,-4.3,0]];for(let i=0;i<6;i++){const a=i*TAU/6;v.push([Math.cos(a)*2,.5,Math.sin(a)*2])}return v})();
+const CE=[];for(let i=0;i<6;i++){CE.push([2+i,2+(i+1)%6],[0,2+i],[1,2+i])}
+const CF=[];for(let i=0;i<6;i++){CF.push([0,2+i,2+(i+1)%6],[1,2+i,2+(i+1)%6])}
+function crystal(k,o,sc=1,cy=0,t=k/N){
+  let x,y,z;
+  if(t<.42){const q=t/.42*CE.length,e=CE[Math.floor(q)],s=q%1,A=CV[e[0]],B=CV[e[1]];
+    x=A[0]+(B[0]-A[0])*s;y=A[1]+(B[1]-A[1])*s;z=A[2]+(B[2]-A[2])*s;
+    const j=.025;x+=(H(k,12)-.5)*j;y+=(H(k,13)-.5)*j;z+=(H(k,14)-.5)*j}
+  else if(t<.9){const f=CF[Math.floor(H(k,15)*12)];let a=H(k,16),b=H(k,17);if(a+b>1){a=1-a;b=1-b}
+    const A=CV[f[0]],B=CV[f[1]],C=CV[f[2]],c=1-a-b;
+    x=A[0]*c+B[0]*a+C[0]*b;y=A[1]*c+B[1]*a+C[1]*b;z=A[2]*c+B[2]*a+C[2]*b}
+  else{const q=(t-.9)/.1;x=(H(k,18)-.5)*.18;z=(H(k,19)-.5)*.18;y=-3.6+q*7.6}
+  o[0]=x*sc;o[1]=y*sc+cy;o[2]=z*sc;
+}
+function phoenix(k,o,up){
+  const t=k/N;
+  if(up&&t<.07){crystal(k,o,.32,.35,t/.07);return}
+  if(t<.11){const q=t/.11,ph=q*TAU*26,r=(.42*Math.pow(Math.sin(Math.PI*Math.min(1,q*1.05)),.8)+.04)*(q<.18?.75:1);
+    o[0]=Math.cos(ph)*r;o[2]=Math.sin(ph)*r*.8;o[1]=1.9-q*3.9+(up?.35:0);return}
+  if(t<.25){const q=(t-.11)/.14,n=9,s0=Math.floor(q*n),s=(q*n)%1,sp=(s0-(n-1)/2)/((n-1)/2),len=up?6.2:5.2;
+    o[0]=sp*s*2.4+Math.sin(s*7+s0)*.28*s+(H(k,20)-.5)*.12*s;
+    o[1]=-1.8-s*len+s*s*(1.6-Math.abs(sp))+(up?.35:0);
+    o[2]=-s*.9+(H(k,21)-.5)*.1;return}
+  const w0=(t-.25)/.75,side=w0<.5?-1:1,w=(w0<.5?w0:w0-.5)*2;
+  const F=30,f=Math.floor(w*F),s=(w*F)%1,u=(f+.5)/F;
+  const ax=.35+4.9*u,ay=.9+(up?3.6:2.3)*Math.sin(u*Math.PI*.55)+(up?.35:0);
+  const th=-Math.PI/2+u*(up?2.15:1.78),L=1.3+2.9*Math.pow(u,1.25)+(up?.5:0);
+  const dx=Math.cos(th),dy=Math.sin(th),bend=.22*Math.sin(s*Math.PI),barb=(H(k,22)-.5)*.22*(1-.6*s);
+  o[0]=side*(ax+dx*s*L-dy*(bend+barb));
+  o[1]=ay+dy*s*L+dx*(bend+barb);
+  o[2]=-1.0*u*u-s*.35*u+(H(k,23)-.5)*.12+(up?-.4*u:0);
+}
+const GEN=[chaos,vortex,core,(k,o)=>crystal(k,o),(k,o)=>phoenix(k,o,false),(k,o)=>phoenix(k,o,true)];
+
+/* -- Particles: 6 morph targets as attributes -- */
+const P=GEN.map(()=>new Float32Array(N*3));
+const R=new Float32Array(N*4),tmp=[0,0,0];
+for(let k=0;k<N;k++){
+  GEN.forEach((g,s)=>{g(k,tmp);P[s].set(tmp,k*3)});
+  const big=H(k,30)>.975;
+  R.set([H(k,31),big?2.2+H(k,32)*1.4:.45+H(k,32)*.9,H(k,33),H(k,34)],k*4);
+}
+const pg=new T.BufferGeometry();
+P.forEach((a,s)=>pg.setAttribute('p'+s,new T.BufferAttribute(a,3)));
+pg.setAttribute('position',new T.BufferAttribute(P[0],3));
+pg.setAttribute('aR',new T.BufferAttribute(R,4));
+
+/* -- Filaments: pairs (i, i+stride) with per-stage segment length -- */
+const LP=GEN.map(()=>new Float32Array(M*6)),LR=new Float32Array(M*8),LA=new Float32Array(M*6),LB=new Float32Array(M*6);
+for(let m=0;m<M;m++){
+  const sd=6+Math.floor(H(m,40)*34),i=Math.floor(H(m,41)*(N-sd-1)),j=i+sd,len=[];
+  for(let s=0;s<6;s++){const a=P[s],b=LP[s];
+    b.set(a.subarray(i*3,i*3+3),m*6);b.set(a.subarray(j*3,j*3+3),m*6+3);
+    len.push(Math.hypot(a[i*3]-a[j*3],a[i*3+1]-a[j*3+1],a[i*3+2]-a[j*3+2]))}
+  const r=R.subarray(i*4,i*4+4);LR.set(r,m*8);LR.set(r,m*8+4);
+  LA.set(len.slice(0,3),m*6);LA.set(len.slice(0,3),m*6+3);LB.set(len.slice(3),m*6);LB.set(len.slice(3),m*6+3);
+}
+const lg=new T.BufferGeometry();
+LP.forEach((a,s)=>lg.setAttribute('p'+s,new T.BufferAttribute(a,3)));
+lg.setAttribute('position',new T.BufferAttribute(LP[0],3));
+lg.setAttribute('aR',new T.BufferAttribute(LR,4));
+lg.setAttribute('lA',new T.BufferAttribute(LA,3));
+lg.setAttribute('lB',new T.BufferAttribute(LB,3));
+
+const U={uProg:{value:0},uTime:{value:0},uMouse:{value:new T.Vector3(99,99,0)},uMStr:{value:0},
+  uPR:{value:PR},uSize:{value:1},uLine:{value:.05},uH:{value:innerHeight},uGlow:{value:0}};
+
+const MORPH=`
+attribute vec3 p0,p1,p2,p3,p4,p5; attribute vec4 aR;
+uniform float uProg,uTime,uMStr,uPR,uSize,uH,uGlow; uniform vec3 uMouse;
+float seg,f;
+vec3 pick(float i){ if(i<.5)return p0; if(i<1.5)return p1; if(i<2.5)return p2; if(i<3.5)return p3; if(i<4.5)return p4; return p5; }
+vec3 morph(){
+  seg=floor(clamp(uProg,0.,4.999)); float raw=clamp(uProg-seg,0.,1.);
+  f=clamp((raw-aR.w*.32)/.68,0.,1.); f=f*f*f*(f*(f*6.-15.)+10.);
+  vec3 p=mix(pick(seg),pick(seg+1.),f);
+  float fl=sin(f*3.14159);
+  p+=vec3(sin(aR.x*40.+uTime*.7+p.y),cos(aR.y*31.+uTime*.6+p.z),sin(aR.z*37.+uTime*.5+p.x))*fl*1.15;
+  float ch=1.-smoothstep(0.,1.,uProg);
+  p+=vec3(sin(uTime*.45+aR.x*30.+p.y*.3),cos(uTime*.38+aR.y*30.+p.z*.3),sin(uTime*.33+aR.z*30.+p.x*.3))*(.45*ch+.035);
+  float r=length(p); p*=1.+(.016+uGlow*.012)*sin(uTime*1.7-r*.85);
+  return p;
+}
+vec4 place(vec3 p, out float glow){
+  vec4 wp=modelMatrix*vec4(p,1.);
+  vec3 d=wp.xyz-uMouse; float dl=length(d.xy)+.0001;
+  float fall=exp(-dl*dl*.45)*uMStr;
+  wp.xy+=d.xy/dl*fall*1.1; wp.z+=fall*.8; glow=fall;
+  return wp;
+}`;
+const COL=`
+vec3 tint(float h){ vec3 g=vec3(1.,.584,0.),a=vec3(1.,.231,.188),w=vec3(1.,.96,.9);
+  return h<.5?mix(g,vec3(1.,.75,.35),h*1.2):h<.82?mix(a,g,(h-.5)*1.4):w; }`;
+
+const pMat=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  vertexShader:MORPH+COL+`
+  varying vec3 vC; varying float vA;
+  void main(){
+    vec3 p=morph(); float g; vec4 wp=place(p,g);
+    vec4 mv=viewMatrix*wp; gl_Position=projectionMatrix*mv;
+    float beat=pow(.5+.5*sin(uTime*1.8-length(p)*.6),6.);
+    float tw=.75+.25*sin(uTime*(2.+aR.x*3.)+aR.z*50.);
+    gl_PointSize=aR.y*uSize*(1.+beat*.45)*(1.+g*1.2)*(1.+uGlow*.3)*uPR*(uH/900.)*42./-mv.z;
+    vec3 c=tint(aR.z); c=mix(c,vec3(1.,.97,.92),clamp(exp(-length(p)*.55)*.7+g*.6+uGlow*.18,0.,1.));
+    vC=c; vA=(.5+beat*.35)*tw*(1.+uGlow*.85);
+  }`,
+  fragmentShader:`varying vec3 vC; varying float vA;
+  void main(){ float d=length(gl_PointCoord-.5); if(d>.5)discard;
+    float a=pow(1.-d*2.,1.8); gl_FragColor=vec4(vC*a*vA,1.); }`});
+const points=new T.Points(pg,pMat);points.frustumCulled=false;group.add(points);
+
+const lMat=new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,blending:T.AdditiveBlending,
+  vertexShader:MORPH+COL+`
+  attribute vec3 lA,lB; uniform float uLine; varying vec3 vC; varying float vA;
+  float lenAt(float i){ if(i<.5)return lA.x; if(i<1.5)return lA.y; if(i<2.5)return lA.z; if(i<3.5)return lB.x; if(i<4.5)return lB.y; return lB.z; }
+  void main(){
+    vec3 p=morph(); float g; vec4 wp=place(p,g);
+    gl_Position=projectionMatrix*viewMatrix*wp;
+    float L=mix(lenAt(seg),lenAt(seg+1.),f);
+    float flow=.55+.45*sin(uTime*2.2-p.y*1.3+aR.x*20.);
+    vC=tint(aR.z)*(1.+g+uGlow*.5); vA=uLine*smoothstep(1.05,.12,L)*flow*(1.-sin(f*3.14159)*.7);
+  }`,
+  fragmentShader:`varying vec3 vC; varying float vA; void main(){ gl_FragColor=vec4(vC*vA*.55,1.); }`});
+const lines=new T.LineSegments(lg,lMat);lines.frustumCulled=false;group.add(lines);
+
+/* -- Deep-space dust -- */
+const DN=small?900:1800,dp=new Float32Array(DN*3);
+for(let i=0;i<DN;i++){const th=H(i,50)*TAU,ph=Math.acos(2*H(i,51)-1),r=30+H(i,52)*60;
+  dp.set([r*Math.sin(ph)*Math.cos(th),r*Math.cos(ph),r*Math.sin(ph)*Math.sin(th)],i*3)}
+const dg=new T.BufferGeometry();dg.setAttribute('position',new T.BufferAttribute(dp,3));
+const dust=new T.Points(dg,new T.PointsMaterial({color:0xffc380,size:.16,sizeAttenuation:true,transparent:true,opacity:.45,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
+scene.add(dust);
+
+/* -- Cursor -- */
+const mouse=new T.Vector2(0,0),mSm=new T.Vector2(0,0),ray=new T.Raycaster(),plane=new T.Plane(new T.Vector3(0,0,1),0),hit=new T.Vector3();
+let lastMove=-9;
+addEventListener('pointermove',e=>{mouse.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);lastMove=performance.now()/1000},{passive:true});
+document.addEventListener('pointerleave',()=>{lastMove=-9});
+
+const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  cam.fov=w/h<.8?58:42;cam.updateProjectionMatrix();U.uH.value=h};
+addEventListener('resize',resize);resize();
+
+/* -- Render loop -- */
+const clock=new T.Clock(),look=new T.Vector3(),cur={...st};
+let phase=0,mStr=0;
+const sm=(a,b,k)=>a+(b-a)*k;
+function frame(){
+  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
+  const k=1-Math.pow(.006,dt);                     // scrub-like smoothing, frame-rate independent
+  for(const key in st)cur[key]=sm(cur[key],st[key],k);
+  burst*=Math.pow(.25,dt);
+  U.uProg.value=cur.p;U.uTime.value=reduce?t*.25:t;U.uLine.value=cur.line+burst*.4;U.uSize.value=cur.size;
+  U.uGlow.value=cur.glow*(.85+.15*Math.sin(t*1.3))+burst*.9;
+  phase+=dt*.16*cur.spin*(reduce?.2:1);
+  const near=Math.round(phase/TAU)*TAU;phase+=(near-phase)*(1-cur.spin)*Math.min(1,dt*2.2);
+  const sway=(1-cur.spin)*Math.sin(t*.5)*.12;
+  group.rotation.set(cur.rx+(1-cur.spin)*mSm.y*-.08,phase+sway+mSm.x*.22,0);
+  const narrow=innerWidth<760;
+  group.position.x=narrow?0:cur.gx;
+  mSm.lerp(mouse,1-Math.pow(.02,dt));
+  cam.position.set(cur.cx+mSm.x*.9,cur.cy+mSm.y*.6,cur.cz*(narrow?1.25:1));
+  look.set(cur.lx,cur.ly,0);cam.lookAt(look);
+  ray.setFromCamera(mSm,cam);
+  if(ray.ray.intersectPlane(plane,hit))U.uMouse.value.copy(hit);
+  mStr=sm(mStr,(t-lastMove<2.5&&lastMove>0)?1:0,1-Math.pow(.05,dt));U.uMStr.value=mStr;
+  dust.rotation.y=t*.006;dust.rotation.x=cur.p*.08;
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+}
+</script>
+</body>
+</html>
